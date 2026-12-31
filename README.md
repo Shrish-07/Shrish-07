@@ -1,24 +1,19 @@
-<a href="https://shrish-07.vercel.app/">
-  <img src="./profile/ribbon.gif" width="100%" alt="Shrish Mudumby Venugopal, Computer Science and Mathematics at Rutgers University" />
-</a>
+<div align="center">
+  <a href="https://shrish-07.vercel.app/"><img src="./profile/ribbon.gif" width="100%" alt="Shrish Mudumby Venugopal · Computer Science and Mathematics at Rutgers University"></a>
+  <br><br>
+  <a href="https://shrish-07.vercel.app/">Portfolio</a> &nbsp;·&nbsp;
+  <a href="https://shrish-07.vercel.app/research">Research</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/shrish-mudumby-venugopal-57884a358/">LinkedIn</a>
+</div>
 
-[**Portfolio**](https://shrish-07.vercel.app/) · [Research](https://shrish-07.vercel.app/research) · [LinkedIn](https://www.linkedin.com/in/shrish-mudumby-venugopal-57884a358/)
+<a href="https://github.com/Shrish-07/O.R.B.I.T."><img src="./profile/orbit.png" width="100%" alt="ORBIT · Statistical inference on 520,365 sales across 51 New York City districts"></a>
 
-I study Computer Science and Mathematics at Rutgers. I build multi-agent systems and contribute to open-source Python projects. As an Aresty Research Assistant, I use voting and legislative data to study how changes in election laws relate to turnout.
+<a href="https://github.com/tiwari-ira/amyna"><img src="./profile/amyna.png" width="100%" alt="Amyna · Multi-agent systems · First place in the Relay Interactive Agents Track at MHacks 2026"></a>
 
-## Selected work
+<a href="https://github.com/freelawproject/courtlistener/pull/6703"><img src="./profile/court.png" width="100%" alt="CourtListener · Merged caching patch · Local repeated-input tokenization benchmark from 0.22 seconds to 0.003 seconds"></a>
 
-**[ORBIT](https://github.com/Shrish-07/O.R.B.I.T.)**<br>
-I co-developed an 86-stage Python pipeline that links property sales to election returns across 51 New York City districts. We analyzed 520,365 sales. All three vote-share measures were statistically significant in our district model, but none remained significant in [two specifications with sale-year controls](https://github.com/Shrish-07/O.R.B.I.T./blob/main/results/robustness_checks_v3.json).
-
-**[Amyna](https://github.com/tiwari-ira/amyna)**<br>
-I co-built the FastAPI and PostgreSQL backend for a four-agent prototype that helps patients dispute medical bills. Our team won the [Relay Interactive Agents Track at MHacks 2026](https://devpost.com/software/billdozer). After the hackathon, I [fixed a race condition](https://github.com/tiwari-ira/amyna/pull/7) with an atomic SQL update so only one worker could claim a pending job.
-
-**[CourtListener](https://github.com/freelawproject/courtlistener/pull/6703)**<br>
-I added a bounded cache to avoid tokenizing the same text repeatedly during citation clustering. The merged patch cut a local benchmark on repeated inputs from about 0.22 seconds to 0.003 seconds. In a [second pull request](https://github.com/freelawproject/courtlistener/pull/7748), I proposed a Django command to repair text damaged by a legacy importer.
-
-## More on GitHub
-
-- [**Equity signal research**](https://github.com/Sourish-07/cross-sectional-equity-validation) · We tested how well stock rankings held up across 20 time splits with a 105-day buffer around each test period.
-- [**MCP Trading Agent**](https://github.com/Shrish-07/MCP) · I built a dry-run prototype in which Claude proposes trades and Python enforces position limits, liquidity checks and stop-loss rules.
-- [**Algorithmic Auditor**](https://github.com/Shrish-07/algorithmic-auditor) · I trained a 200-tree Random Forest on public mortgage records and compared approval rates and true positive rates across groups.
+<div align="center">
+  <a href="https://github.com/Sourish-07/cross-sectional-equity-validation">Equity research</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Shrish-07/MCP">MCP Trading Agent</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Shrish-07/algorithmic-auditor">Algorithmic Auditor</a>
+</div>
