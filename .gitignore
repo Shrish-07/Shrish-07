@@ -1,4 +1,5 @@
-﻿# Python
+﻿
+# Python
 venv/
 __pycache__/
 *.pyc
@@ -10,9 +11,20 @@ out/
 build/
 *.tsbuildinfo
 
+# Environment variables and secrets
+.env*
+!.env.example
+
+# Vercel
+.vercel/
+
+# Local tools and private working files
+.kilo/
+Original Prompt-Task.md
+_research/
+.shots/
+
 # Misc
 .DS_Store
 *.zip
 *.log
-.env*
-.shots/

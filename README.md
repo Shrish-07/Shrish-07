@@ -1,29 +1,30 @@
-﻿# S.M.V.
+﻿# Shrish Mudumby Venugopal
 
-**Shrish Mudumby Venugopal.** Autonomous agents, quantitative finance, computational law. Three frontiers, equal weight, one engineering standard.
-
-I build the systems and the instruments behind them, from a first-place multi-agent
-medical-billing advocate at MHacks 2026 to an MCP-native autonomous trading agent and
-an SSRN paper proving most backtested edges are overfitting artifacts.
+Portfolio site. I study Computer Science and Mathematics at Rutgers University, and the
+site presents my technical work with its evidence, including an empirical property-price
+study, a first-place multi-agent system, merged open-source performance work, and a
+trading research prototype.
 
 ## Highlights
 
-- **Amyna.** 1st Place, Relay Interactive Agents Track, MHacks 2026. A multi-agent system that
-  helps patients dispute faulty medical bills. I built the backend, the Fetch.ai uAgents
-  orchestration, and the 300-test suite.
-- **MCP Trading Agent.** An Anthropic-only, MCP-native autonomous equity trading agent with
-  hard risk rules enforced deterministically in code, plus a ModernBERT sentiment layer.
-- **CRA Outstanding Undergraduate Researcher Award nominee (2026).**
-- **CourtListener PR #6703.** Merged into the Free Law Project’s production archive, about a
-  65× tokenizer speedup (0.22s to 0.003s).
-- **Empirical Evaluation of Cross-Sectional Equity Signals.** Published on SSRN, PBO near 0.60.
-- **Politi-folio.** 1st Place, BNY Track, TartanHacks 2026. XRP Ledger reconciliation and risk
-  monitoring for back-office fintech.
+- **ORBIT.** An 86-stage Python research pipeline over 520,365 NYC sales. The committed
+  finding is that sale-year controls remove statistical significance for all three
+  principal vote-share measures, and the site presents that honestly.
+- **Amyna.** First place in the Relay Interactive Agents Track at MHacks 2026, built by a
+  four-person team. The backend, with durable idempotent jobs and race-free worker
+  claims, is mine.
+- **CourtListener.** A merged caching patch in the Free Law Project's archive, with an
+  open encoding-repair command under review.
+- **Equity signal evaluation.** An SSRN preprint on backtest overfitting, with a PBO near
+  0.60 for the tested signal family.
 
 ## This repository
 
-- `portfolio/` holds the portfolio and project gallery, a multi-page, accessible Next.js 16 app
-  (`npm run dev` inside that folder).
+- `portfolio/` holds the site, a Next.js 16 app with TypeScript and Tailwind CSS 4.
+- Run it with `npm run dev` inside `portfolio/`, build it with `npm run build`.
+- `npm run lint:content` checks public copy for punctuation and phrasing rules.
+- Claims on the site are checked against public sources, and limits are stated next to
+  results.
 
 **Live.** [shrish-07.vercel.app](https://shrish-07.vercel.app) ·
-[GitHub](https://github.com/Shrish-07) · [Medium](https://medium.com/@shrishvenugopal11)
+[GitHub](https://github.com/Shrish-07) · [LinkedIn](https://www.linkedin.com/in/shrish-mudumby-venugopal-57884a358/)
