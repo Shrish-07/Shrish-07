@@ -5,7 +5,7 @@
   </picture>
 </a>
 
-I study voter turnout as an Aresty Research Assistant. For more about my work, visit my [portfolio](https://shrish-07.vercel.app/) or connect with me on [LinkedIn](https://www.linkedin.com/in/shrish-mudumby-venugopal-57884a358/).
+For more about my work, visit my [portfolio](https://shrish-07.vercel.app/) or connect with me on [LinkedIn](https://www.linkedin.com/in/shrish-mudumby-venugopal-57884a358/).
 
 ## Research
 
