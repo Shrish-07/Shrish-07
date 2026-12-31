@@ -1,19 +1,20 @@
-<div align="center">
-  <a href="https://shrish-07.vercel.app/"><img src="./profile/ribbon.gif" width="100%" alt="Shrish Mudumby Venugopal · Computer Science and Mathematics at Rutgers University"></a>
-  <br><br>
-  <a href="https://shrish-07.vercel.app/">Portfolio</a> &nbsp;·&nbsp;
-  <a href="https://shrish-07.vercel.app/research">Research</a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/shrish-mudumby-venugopal-57884a358/">LinkedIn</a>
-</div>
+<a href="https://shrish-07.vercel.app/">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./profile/ribbon-light.gif">
+    <img src="./profile/ribbon.gif" width="100%" alt="Shrish Mudumby Venugopal · Computer Science and Mathematics at Rutgers University">
+  </picture>
+</a>
 
-<a href="https://github.com/Shrish-07/O.R.B.I.T."><img src="./profile/orbit.png" width="100%" alt="ORBIT · Statistical inference on 520,365 sales across 51 New York City districts"></a>
+I study voter turnout as an Aresty Research Assistant. For more about my work, visit my [portfolio](https://shrish-07.vercel.app/) or connect with me on [LinkedIn](https://www.linkedin.com/in/shrish-mudumby-venugopal-57884a358/).
 
-<a href="https://github.com/tiwari-ira/amyna"><img src="./profile/amyna.png" width="100%" alt="Amyna · Multi-agent systems · First place in the Relay Interactive Agents Track at MHacks 2026"></a>
+## Research
 
-<a href="https://github.com/freelawproject/courtlistener/pull/6703"><img src="./profile/court.png" width="100%" alt="CourtListener · Merged caching patch · Local repeated-input tokenization benchmark from 0.22 seconds to 0.003 seconds"></a>
+- **[ORBIT](https://github.com/Shrish-07/O.R.B.I.T.)** · Statistical inference on 520,365 New York City property sales
+- **[Equity signals](https://github.com/Sourish-07/cross-sectional-equity-validation)** · Backtest validation across 20 time splits
+- **[Algorithmic Auditor](https://github.com/Shrish-07/algorithmic-auditor)** · Random Forest evaluation and group-level fairness metrics
 
-<div align="center">
-  <a href="https://github.com/Sourish-07/cross-sectional-equity-validation">Equity research</a> &nbsp;·&nbsp;
-  <a href="https://github.com/Shrish-07/MCP">MCP Trading Agent</a> &nbsp;·&nbsp;
-  <a href="https://github.com/Shrish-07/algorithmic-auditor">Algorithmic Auditor</a>
-</div>
+## Engineering
+
+- **[CourtListener](https://github.com/freelawproject/courtlistener/pull/6703)** · Merged cache patch, 0.22 s to 0.003 s on a local tokenization benchmark
+- **[Amyna](https://github.com/tiwari-ira/amyna)** · Four-agent backend, first place in the [MHacks 2026 Relay track](https://devpost.com/software/billdozer)
+- **[MCP Trading Agent](https://github.com/Shrish-07/MCP)** · Python risk checks for model-proposed trades
