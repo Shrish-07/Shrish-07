@@ -1,161 +1,91 @@
-﻿import Link from 'next/link'
-import Reveal from '@/components/Reveal'
-import ProjectCard from '@/components/ProjectCard'
-import Quote from '@/components/Quote'
-import MediaFigure from '@/components/MediaFigure'
+import Link from 'next/link'
+import ContourField from '@/components/ContourField'
+import { AmynaPreview, CachePreview, OrbitPreview, RiskPreview } from '@/components/figures'
 import { profile } from '@/data/profile'
-import { projects } from '@/data/projects'
-import { thesisQuote } from '@/data/publications'
+import { flagshipProjects, getProject } from '@/data/projects'
+import { researchRecords } from '@/data/research'
+import styles from './home.module.css'
 
-const featured = projects.filter((p) => p.featured)
+const features = {
+  orbit: { Figure: OrbitPreview, layout: styles.orbit },
+  amyna: { Figure: AmynaPreview, layout: styles.amyna },
+  courtlistener: { Figure: CachePreview, layout: styles.cache },
+  'mcp-trading-agent': { Figure: RiskPreview, layout: styles.trading },
+}
 
-const stats = [
-  { value: String(profile.stats.repos), label: 'Repositories' },
-  { value: profile.stats.speedup, label: 'CourtListener speedup', accent: true },
-  { value: String(profile.stats.publications), label: 'Publications' },
-  { value: String(profile.stats.firstPlaces), label: 'Hackathon first places' },
-  { value: String(profile.stats.honors), label: 'Honors & awards' },
-  { value: String(profile.stats.mergedPRs), label: 'Merged upstream PR' },
-]
+function Arrow({ down = false }: { down?: boolean }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none"
+      stroke="currentColor" strokeWidth="1.5">
+      <path d={down ? 'M9 1v15M3 10l6 6 6-6' : 'M2 16 16 2M4 2h12v12'} />
+    </svg>
+  )
+}
 
 export default function Home() {
+  const aresty = researchRecords.find(record => record.id === 'american-voter')
+  const equity = getProject('equity-signals')
+
   return (
-    <>
-      <section className="hero" aria-label="Introduction">
-        <div className="container">
-          <Reveal>
-            <p className="eyebrow">Portfolio · MMXXVI</p>
-            <h1 className="hero-title">{profile.name}</h1>
-            <p className="hero-role">{profile.tagline}</p>
-            <p className="lead">{profile.intro}</p>
-            <div className="btn-row">
-              <Link className="btn btn-primary" href="/projects">Explore the project gallery</Link>
-              <Link className="btn btn-ghost" href="/research">Read the research</Link>
-              <Link className="btn btn-ghost" href="/contact">Open a channel</Link>
-            </div>
-          </Reveal>
+    <div className="container">
+      <div className={styles.intro}>
+        <div>
+          <h1>{profile.name}</h1>
+          <p className={styles.bio}>{profile.intro}</p>
+          <div className={styles.actions}>
+            <a href="#selected-work">Selected work <Arrow down /></a>
+            <Link href="/contact">Contact <Arrow /></Link>
+          </div>
         </div>
-      </section>
+        <div className={styles.art}><ContourField /></div>
+      </div>
 
-      <section className="section" aria-label="About this website">
-        <div className="container">
-          <Reveal>
-            <p className="eyebrow">This website</p>
-            <h2 className="h-display">What I built this site for</h2>
-            <p className="body-copy mt-4">
-              This site is my portfolio and project gallery. I put it together around
-              four simple goals.
-            </p>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="panel-grid mt-8">
-              {profile.objectives.map((o, i) => (
-                <div key={o.title}>
-                  <p className="panel-num">{String(i + 1).padStart(2, '0')}</p>
-                  <h3 className="panel-title">{o.title}</h3>
-                  <p className="panel-body">{o.body}</p>
+      <section id="selected-work" aria-labelledby="work-heading">
+        <div className={styles.sectionHead}>
+          <h2 className="eyebrow" id="work-heading">Selected work</h2>
+          <Link href="/projects">All projects <Arrow /></Link>
+        </div>
+        <div className={styles.features}>
+          {flagshipProjects.map(project => {
+            const feature = features[project.slug as keyof typeof features]
+            if (!feature) return null
+            const { Figure, layout } = feature
+            return (
+              <article key={project.slug} className={layout}>
+                <div className={styles.story}>
+                  <h3>
+                    <Link href={`/projects/${project.slug}`}>
+                      {project.name} <Arrow />
+                    </Link>
+                  </h3>
+                  <p>{project.summary}</p>
+                  <p className={styles.result}>{project.highlight}</p>
                 </div>
-              ))}
-            </div>
-          </Reveal>
+                <div className={styles.diagram}><Figure /></div>
+              </article>
+            )
+          })}
         </div>
       </section>
 
-      <section className="section" aria-label="Key statistics">
-        <div className="container">
-          <Reveal>
-            <p className="eyebrow">The record</p>
-            <h2 className="h-display">Numbers, not adjectives</h2>
-          </Reveal>
-          <Reveal delay={100}>
-            <div className="stat-grid">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <div className="stat-value">
-                    {s.accent ? <span className="accent">{s.value}</span> : s.value}
-                  </div>
-                  <div className="stat-label">{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+      <section aria-labelledby="research-heading">
+        <div className={styles.sectionHead}>
+          <h2 className="eyebrow" id="research-heading">Research</h2>
+          <Link href="/research">All research <Arrow /></Link>
         </div>
+        {aresty && (
+          <article className={styles.study}>
+            <h3><Link href="/experience">{aresty.statusLabel} <Arrow /></Link></h3>
+            <p>{aresty.summary[0]}</p>
+          </article>
+        )}
+        {equity && (
+          <article className={styles.study}>
+            <h3><Link href="/projects/equity-signals">{equity.name} <Arrow /></Link></h3>
+            <p>{equity.highlight}</p>
+          </article>
+        )}
       </section>
-
-      <section className="section" aria-label="Thesis">
-        <div className="container">
-          <Reveal>
-            <Quote text={thesisQuote.text} source={thesisQuote.source} />
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section" aria-label="Featured projects">
-        <div className="container">
-          <Reveal>
-            <p className="eyebrow">At a glance</p>
-            <h2 className="h-display">Signature projects</h2>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="grid-3 mt-8">
-              {featured.map((p) => (
-                <ProjectCard key={p.slug} project={p} />
-              ))}
-            </div>
-            <div className="btn-row mt-8">
-              <Link className="btn btn-ghost" href="/projects">View all {projects.length} projects</Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section" aria-label="Design history">
-        <div className="container">
-          <Reveal>
-            <p className="eyebrow">Media from the archive</p>
-            <h2 className="h-display">Design history, kept on record</h2>
-            <p className="body-copy mt-4">
-              These are actual renders from the earlier WebGL version of this portfolio.
-              I keep them here because they document the design history that led to
-              this rebuild and give the gallery its 3D-era context.
-            </p>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="grid-2 mt-8">
-              <MediaFigure
-                src="/images/site/webgl-genesis.png"
-                alt="The Genesis chapter of my previous WebGL portfolio, a glowing starfield around the S.M.V. brand."
-                title="Previous portfolio · Genesis"
-                caption="The opening chapter of the seven-chapter, scroll-driven WebGL narrative that preceded this site."
-              />
-              <MediaFigure
-                src="/images/site/webgl-contact.png"
-                alt="The Contact chapter of my previous WebGL portfolio, a beacon-like scene at the end of the corridor."
-                title="Previous portfolio · Contact"
-                caption="The closing scene of that earlier architecture, kept so the trajectory of both builds stays visible side by side."
-              />
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section" aria-label="Participate">
-        <div className="container">
-          <Reveal>
-            <p className="eyebrow">Participate</p>
-            <h2 className="h-display">Try the calculator yourself</h2>
-            <p className="body-copy mt-4">
-              The Research page carries an interactive version of my Due Process Stress
-              Index. Move the sliders and watch the composite score and the failure
-              flags respond.
-            </p>
-            <div className="btn-row mt-6">
-              <Link className="btn btn-primary" href="/research">Try the DPSI calculator</Link>
-              <Link className="btn btn-ghost" href="/projects">Browse the gallery</Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    </>
+    </div>
   )
 }

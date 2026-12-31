@@ -1,56 +1,87 @@
-﻿'use client'
+'use client'
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
-import { profile } from '@/data/profile'
+import { useEffect, useRef, useState } from 'react'
 
-const NAV_ITEMS = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
+const links = [
   { href: '/projects', label: 'Projects' },
   { href: '/research', label: 'Research' },
   { href: '/experience', label: 'Experience' },
+  { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
 
 export default function Navbar() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  const header = useRef<HTMLElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
 
-  const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href)
+  useEffect(() => {
+    if (!open) return
+    function closeOutside(event: PointerEvent) {
+      if (!header.current?.contains(event.target as Node)) setOpen(false)
+    }
+
+    document.addEventListener('pointerdown', closeOutside)
+    return () => document.removeEventListener('pointerdown', closeOutside)
+  }, [open])
 
   return (
-    <header className="nav-header">
-      <div className="nav-inner">
-        <Link href="/" className="nav-brand" onClick={() => setOpen(false)}>
-          {profile.brand}
-          <span className="nav-brand-sub">{profile.name}</span>
-        </Link>
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-expanded={open}
-          aria-controls="nav-menu"
-          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span aria-hidden="true">{open ? '✕' : '☰'}</span>
-        </button>
-        <nav id="nav-menu" className={open ? 'nav-menu open' : 'nav-menu'} aria-label="Primary navigation">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={isActive(item.href) ? 'page' : undefined}
-              className={isActive(item.href) ? 'nav-link active' : 'nav-link'}
-              onClick={() => setOpen(false)}
+    <header
+      className="site-header"
+      ref={header}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && open) {
+          setOpen(false)
+          toggle.current?.focus()
+        }
+      }}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+    >
+      <div className="container">
+        <div className="header-inner">
+          <Link
+            href="/"
+            className="wordmark"
+            aria-label="Shrish Mudumby Venugopal, home"
+            onClick={() => setOpen(false)}
+          >
+            SMV
+          </Link>
+          <nav aria-label="Primary">
+            <button
+              ref={toggle}
+              type="button"
+              className="menu-toggle"
+              aria-expanded={open}
+              aria-controls="primary-links"
+              onClick={() => setOpen(!open)}
             >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+              {open ? 'Close' : 'Menu'}
+              <span aria-hidden="true" />
+            </button>
+            <ul id="primary-links" className="primary-links">
+              {links.map(({ href, label }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    aria-current={pathname === href ? 'page' : pathname.startsWith(href + '/') ? 'location' : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <noscript>
+              <style>{'.site-header .menu-toggle{display:none}.site-header .primary-links{display:flex;position:static}'}</style>
+            </noscript>
+          </nav>
+        </div>
       </div>
     </header>
   )

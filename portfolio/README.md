@@ -1,45 +1,37 @@
-﻿# S.M.V. · Portfolio
+# Shrish Mudumby Venugopal
 
-A clean, fast, multi-page portfolio and project gallery for my work across
-autonomous agents, quantitative finance, and computational law, three frontiers
-carried with equal weight.
+This portfolio uses the Next.js App Router, React, TypeScript and CSS modules.
+It generates 15 project pages from `src/data/projects.ts`. The project archive,
+research, experience, about and contact pages use the same records.
 
-## Architecture
+## Development
 
-- **Framework.** Next.js 16 (App Router, TypeScript, strict)
-- **Styling.** Tailwind CSS 4 + a hand-rolled design-token layer (`src/app/globals.css`)
-- **Theme.** Midnight Terminal, a deep ink field with an electric periwinkle accent
-- **Type.** Space Grotesk (display) + JetBrains Mono (instrument), via `next/font`
-- **Motion.** CSS transitions + a small `IntersectionObserver` reveal, GPU-cheap and honors
-  `prefers-reduced-motion`
-- **State.** none server-side; the gallery filter and the DPSI demo are plain client hooks
+Use Node.js 22 and npm. Run these commands from `portfolio/`.
 
-## Pages
-
-| Route | Purpose |
-|---|---|
-| `/` | Introduction, website goals, stats, one featured project per pillar, design-history media |
-| `/about` | Bio, the three pillars, two cited learning quotes, skills |
-| `/projects` | The gallery with 15 projects, live search, and a category filter |
-| `/projects/[slug]` | Full write-up per project with links, media, audio, citations, and related projects |
-| `/research` | Publications, articles, interactive DPSI calculator, embedded video, references |
-| `/experience` | Honors & awards (MHacks 1st place, CRA nomination, TartanHacks 1st place), five hackathon builds (with an audio artifact), and the CourtListener PR |
-| `/contact` | A private contact form that emails me directly, plus the public channels (LinkedIn, GitHub, Medium, SSRN) |
-
-## Develop
-
-```bash
-cd portfolio
-npm install
-npm run dev   # http://localhost:3000
+```sh
+npm ci
+npm run dev
 ```
 
-## Ship
+Newsreader and Inter are served locally. Their license is in `src/app/fonts/OFL.txt`.
+The homepage sculpture is a server-rendered projection of a Möbius strip.
+The project illustrations in `src/components/figures` include a small interactive
+cache example. The reported benchmark comes from the linked upstream pull request.
 
-```bash
+## Verification
+
+```sh
+npm run lint
+npm run lint:content
+npm run typecheck
 npm run build
-npm start
+npm start -- --hostname 127.0.0.1 --port 3100
 ```
 
-Images in `public/images/` are real artifacts from the projects; audio in `public/audio/`
-is the “TRUTH” callout from the Hack@Brown 2026 build.
+With the local production server running, use `npm test` in another terminal.
+The script checks the sitemap, canonical URLs, page titles, internal links,
+redirects, the 404 response and asset budgets. It makes no third-party requests.
+The byte budgets use gzip on the HTML and referenced static assets for each page.
+
+Before publishing, check the status of upstream pull requests and research
+records. Update the relevant entries in `src/data` when those statuses change.

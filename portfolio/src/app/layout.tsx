@@ -1,64 +1,69 @@
-﻿import type { Metadata, Viewport } from 'next'
-import { Space_Grotesk, JetBrains_Mono } from 'next/font/google'
-import './globals.css'
+import type { Metadata, Viewport } from 'next'
+import localFont from 'next/font/local'
+import { profile } from '@/data/profile'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { profile } from '@/data/profile'
+import { pageMetadata, siteName, siteUrl } from './metadata'
+import './globals.css'
 
-const display = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-display',
+const newsreader = localFont({
+  src: './fonts/newsreader.woff2',
+  weight: '200 800',
+  variable: '--font-serif',
   display: 'swap',
 })
 
-const mono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
+const inter = localFont({
+  src: './fonts/inter.woff2',
+  weight: '100 900',
+  variable: '--font-sans',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://shrish-07.vercel.app'),
-  title: {
-    default: `${profile.name} · ${profile.brand}`,
-    template: `%s · ${profile.brand}`,
-  },
-  description: `${profile.tagline}. Autonomous agents, quant research, fairness systems, and the engineering behind them.`,
-  keywords: [
-    'Shrish Mudumby Venugopal',
-    'AI agents',
-    'MCP',
-    'autonomous trading',
-    'quantitative finance',
-    'machine learning',
-    'algorithmic auditing',
-    'law and technology',
-    'systems engineering',
-  ],
+  ...pageMetadata(siteName, profile.intro, '/'),
+  metadataBase: new URL(siteUrl),
+  title: { default: siteName, template: `%s · ${siteName}` },
   icons: { icon: '/favicon.svg' },
-  openGraph: {
-    type: 'website',
-    title: `${profile.name} · ${profile.brand}`,
-    description: profile.tagline,
-    siteName: profile.brand,
-  },
-  twitter: { card: 'summary', title: `${profile.name} · ${profile.brand}`, description: profile.tagline },
-  robots: { index: true, follow: true },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0a0c12',
-  width: 'device-width',
-  initialScale: 1,
+  themeColor: '#f8f6ef',
+}
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: siteUrl,
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Rutgers University',
+  },
+  knowsAbout: [
+    'Computer Science',
+    'Mathematics',
+    'Software engineering',
+    'Machine learning',
+    'Statistical inference',
+    'Multi-agent systems',
+  ],
+  sameAs: profile.socials
+    .filter(({ id }) => id === 'github' || id === 'linkedin')
+    .map(({ url }) => url),
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${mono.variable}`}>
+    <html lang="en" className={`${newsreader.variable} ${inter.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }}
+        />
         <a href="#main" className="skip-link">Skip to content</a>
         <Navbar />
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
       </body>
     </html>

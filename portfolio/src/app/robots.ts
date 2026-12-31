@@ -1,8 +1,9 @@
-﻿import type { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
+import { siteUrl } from './metadata'
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: '*', allow: '/' },
-    sitemap: 'https://shrish-07.vercel.app/sitemap.xml',
+    sitemap: siteUrl + '/sitemap.xml',
   }
 }

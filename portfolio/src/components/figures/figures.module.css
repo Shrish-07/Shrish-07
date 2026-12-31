@@ -1,0 +1,273 @@
+.figure {
+  container-type: inline-size;
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  line-height: 1.5;
+  margin: 0;
+  border-block: 1px solid var(--line);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+  overflow-wrap: anywhere;
+}
+
+.preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink);
+  font-family: ui-monospace, monospace;
+  font-size: 23px;
+}
+
+.preview text {
+  fill: currentColor;
+}
+
+.preview .signal {
+  color: var(--accent);
+}
+
+.preview .hairline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.preview .muted {
+  color: var(--muted);
+}
+
+.split {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+}
+
+.illustration {
+  width: min(100%, 31rem);
+  justify-self: center;
+}
+
+.caption {
+  display: grid;
+  gap: 0.8rem;
+  font-size: 1rem;
+  max-width: 42rem;
+  margin: 0;
+}
+
+.title {
+  font: 400 clamp(1.45rem, 3vw, 2.1rem)/1.15 var(--font-serif), Georgia, serif;
+  letter-spacing: -0.025em;
+}
+
+.label, .note {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.label {
+  font-family: ui-monospace, monospace;
+}
+
+.rule {
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.875rem;
+}
+
+.table caption {
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.7rem 0.25rem 0.7rem 0;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.table th {
+  font-weight: 500;
+}
+
+.table td {
+  font-family: ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.table .significant {
+  color: var(--accent);
+}
+
+.table th:first-child {
+  width: 42%;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+
+.table + .note {
+  margin-top: 0.9rem;
+}
+
+.ledger {
+  display: grid;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.ledger dt {
+  font: 500 0.9rem/1.4 ui-monospace, monospace;
+}
+
+.ledger dd {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.controls {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin-block: 1rem;
+}
+
+.control {
+  padding: 0.6rem 1rem;
+  min-height: 44px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: 500 0.95rem/1.3 var(--font-sans), system-ui, sans-serif;
+}
+
+.control[aria-pressed="true"],
+.control:hover {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.trace {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  background: var(--line);
+  border-block: 1px solid var(--line);
+  text-align: center;
+  font: 0.875rem/1.6 ui-monospace, monospace;
+}
+
+.trace li {
+  padding: 0.65rem 0.25rem;
+  background: var(--paper);
+}
+
+.trace span {
+  display: block;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  color: var(--muted);
+}
+
+.trace .hit {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.benchmark {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+
+.benchmark div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 5.5rem 1fr 4.5rem;
+  font: 0.875rem/1.4 ui-monospace, monospace;
+}
+
+.benchmark dd {
+  margin: 0;
+  text-align: right;
+}
+
+.benchmark i {
+  display: block;
+  height: 0.65rem;
+  background: var(--ink);
+}
+
+.benchmark .cached {
+  background: var(--accent);
+}
+
+.fractions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 1rem;
+  text-align: center;
+}
+
+.fractions dt {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.fractions dd {
+  display: grid;
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.fractions dd span {
+  padding: 0.6rem 0;
+}
+
+.fractions dd span:first-child {
+  color: var(--accent);
+  border-bottom: 1px solid var(--ink);
+}
+
+@container (min-width: 39rem) {
+  .split, .fractions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 5cqw, 4rem);
+  }
+
+  .table {
+    font-size: 1rem;
+  }
+
+  .ledger {
+    grid-template-columns: 1fr 1.6fr;
+    gap: 1rem 2rem;
+  }
+
+  .trace {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

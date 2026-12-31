@@ -1,110 +1,51 @@
-﻿import type { Metadata } from 'next'
 import Link from 'next/link'
-import Reveal from '@/components/Reveal'
-import Quote from '@/components/Quote'
+import { pageMetadata } from '@/app/metadata'
 import { profile } from '@/data/profile'
-import { learningQuotes } from '@/data/publications'
+import { education, skillGroups } from '@/data/experience'
+import styles from '../projects/folio.module.css'
 
-export const metadata: Metadata = {
-  title: 'About',
-  description: 'Who I am, engineer, researcher, builder, and the learning philosophy behind my work.',
-}
+export const metadata = pageMetadata(
+  'About',
+  'Shrish Mudumby Venugopal studies Computer Science and Mathematics at Rutgers University in New Brunswick, New Jersey.',
+  '/about',
+)
 
-const SKILLS = [
-  { group: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'SQL'] },
-  { group: 'AI & Agents', items: ['MCP', 'Anthropic Claude', 'Fetch.ai uAgents', 'Agentverse', 'ModernBERT', 'Transformers (DistilBART)', 'YOLOv8', 'LiveKit voice'] },
-  { group: 'ML, Stats & Quant', items: ['XGBoost', 'LightGBM', 'scikit-learn', 'SHAP', 'CPCV / PBO validation', 'QuantConnect'] },
-  { group: 'Web & Product', items: ['Next.js', 'React', 'Tailwind CSS', 'FastAPI', 'Express', 'Node.js', 'Streamlit', 'JWT auth'] },
-  { group: 'Systems & Tools', items: ['Git / GitHub', 'SQLite / SQLModel', 'Postgres', 'Docker', 'GitHub Actions', 'Vercel / Netlify / Render'] },
-]
-
-export default function About() {
+export default function AboutPage() {
   return (
-    <>
-      <section className="section" aria-label="Who I am">
-        <div className="container">
-          <Reveal>
-            <p className="eyebrow">About me</p>
-            <h1 className="h-display">Who I am, in three registers</h1>
-          </Reveal>
-          <Reveal delay={100}>
-            <div className="stack mt-8">
-              {profile.bio.map((p, i) => (
-                <p className="body-copy" key={i}>{p}</p>
-              ))}
-            </div>
-          </Reveal>
+    <div className={`container ${styles.page}`}>
+      <h1>{profile.name}</h1>
+      <p className={`lead ${styles.intro}`}>{profile.intro}</p>
+      <section className={`${styles.section} ${styles.rail}`}>
+        <h2>Education</h2>
+        <div className={styles.copy}>
+          <h3>{education.school}</h3>
+          <p className={styles.byline}>{education.place} · {education.graduation}</p>
+          <ul className={styles.degrees}>
+            {education.degrees.map(degree => <li key={degree} className={styles.degree}>{degree}</li>)}
+          </ul>
+          <p>My coursework includes {education.coursework.slice(0, -1).join(', ')} and {education.coursework.at(-1)}.</p>
         </div>
       </section>
-
-      <section className="section" aria-label="The three pillars">
-        <div className="container">
-          <Reveal>
-            <p className="eyebrow">Identity</p>
-            <h2 className="h-display">Engineer, researcher, builder</h2>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="panel-grid mt-8">
-              {profile.pillars.map((p) => (
-                <div key={p.n}>
-                  <p className="panel-num">{p.n}</p>
-                  <h3 className="panel-title">{p.title}</h3>
-                  <p className="panel-body">{p.body}</p>
+      <section className={styles.section}>
+        <h2>Methods and tools</h2>
+        {skillGroups.map(group => (
+          <section className={styles.rail} key={group.group}>
+            <h3>{group.group}</h3>
+            <dl>
+              {group.items.map(item => (
+                <div key={item.name} className={styles.skill}>
+                  <dt>{item.name}</dt>
+                  <dd>{item.evidence}</dd>
                 </div>
               ))}
-            </div>
-          </Reveal>
-        </div>
+            </dl>
+          </section>
+        ))}
       </section>
-
-      <section className="section" aria-label="Learning">
-        <div className="container">
-          <Reveal>
-            <p className="eyebrow">Learning, in two voices</p>
-            <h2 className="h-display">Two quotes that shaped how I learn</h2>
-            <p className="body-copy mt-4">
-              These are the two citations I return to. Each one is paired with the
-              specific lesson it taught me.
-            </p>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="stack-lg mt-8">
-              {learningQuotes.map((q) => (
-                <Quote key={q.text} text={q.text} source={q.source} note={q.note} />
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section" aria-label="Skills">
-        <div className="container">
-          <Reveal>
-            <p className="eyebrow">Working toolkit</p>
-            <h2 className="h-display">Skills</h2>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="panel-grid mt-8">
-              {SKILLS.map((s) => (
-                <div key={s.group}>
-                  <h3 className="panel-title">{s.group}</h3>
-                  <ul className="chip-row mt-4">
-                    {s.items.map((i) => (
-                      <li key={i} className="chip">{i}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-          <Reveal delay={160}>
-            <div className="btn-row mt-8">
-              <Link className="btn btn-primary" href="/projects">Browse the projects</Link>
-              <Link className="btn btn-ghost" href="/contact">Contact</Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    </>
+      <div className={styles.links}>
+        <Link className="text-link" href="/experience">Experience <span aria-hidden="true">→</span></Link>
+        <Link className="text-link" href="/contact">Contact <span aria-hidden="true">→</span></Link>
+      </div>
+    </div>
   )
 }

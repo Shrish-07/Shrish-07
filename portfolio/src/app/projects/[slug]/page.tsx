@@ -1,168 +1,101 @@
-﻿import Link from 'next/link'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import type { Metadata } from 'next'
-import Reveal from '@/components/Reveal'
-import MediaFigure from '@/components/MediaFigure'
-import { projects, categoryLabels } from '@/data/projects'
+import { pageMetadata } from '@/app/metadata'
+import { projects, areaLabels, getProject } from '@/data/projects'
+import { figureRegistry } from '@/components/figures'
+import styles from '../folio.module.css'
+
+type Props = { params: Promise<{ slug: string }> }
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }))
+  return projects.map(({ slug }) => ({ slug }))
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}): Promise<Metadata> {
-  const { slug } = await params
-  const project = projects.find((p) => p.slug === slug)
-  if (!project) return { title: 'Project not found' }
-  return { title: project.name, description: project.short }
+export async function generateMetadata({ params }: Props) {
+  const project = getProject((await params).slug)
+  if (!project) notFound()
+  return pageMetadata(project.name, project.summary, `/projects/${project.slug}`)
 }
 
-export default async function ProjectPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
-  const { slug } = await params
-  const project = projects.find((p) => p.slug === slug)
+export default async function ProjectPage({ params }: Props) {
+  const project = getProject((await params).slug)
   if (!project) notFound()
 
-  const related = projects
-    .filter((p) => p.category === project.category && p.slug !== project.slug)
-    .slice(0, 3)
+  const index = projects.indexOf(project)
+  const previous = projects[index - 1]
+  const next = projects[index + 1]
+  const Figure = project.figure && figureRegistry[project.figure]
 
   return (
-    <section className="section" aria-label={`Project · ${project.name}`}>
-      <div className="container">
-        <Reveal>
-          <p className="mono-tag">
-            <Link href="/projects" className="smv-link">← All projects</Link>
-          </p>
-          <div className="mt-6">
-            <p className="eyebrow">
-              {categoryLabels[project.category]} · {project.domain} · {project.year}
-            </p>
-            <h1 className="h-display mt-2">{project.name}</h1>
-            <p className="card-tagline mt-2">{project.tagline}</p>
+    <div className={`container ${styles.page}`}>
+      <article className={styles.article}>
+        <header className={styles.copy}>
+          <Link className={`text-link ${styles.back}`} href="/projects">
+            <span aria-hidden="true">←</span>All projects
+          </Link>
+          <div className={`eyebrow ${styles.metadata}`}>
+            <span>{areaLabels[project.area]}</span>
+            <span>{project.period}</span>
           </div>
-        </Reveal>
+          <h1>{project.name}</h1>
+          <p className={`lead ${styles.intro}`}>{project.summary}</p>
+          <p className={styles.finding}>{project.highlight}</p>
+          <p>{project.role}</p>
+        </header>
 
-        <Reveal delay={100}>
-          <div className="stack mt-10">
-            {project.long.map((para, i) => (
-              <p key={i} className="body-copy">
-                {para}
-              </p>
-            ))}
-          </div>
-        </Reveal>
-        <Reveal delay={120}>
-          <div className="mt-8">
-            <p className="eyebrow">Tech stack</p>
-            <ul className="chip-row mt-4" aria-label="Tech stack">
-              {project.tech.map((t) => (
-                <li key={t} className="chip">{t}</li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
+        {Figure && <Figure />}
 
-        {project.highlight ? (
-          <Reveal delay={140}>
-            <div className="card mt-8" style={{ padding: '1rem 1.35rem' }}>
-              <p className="small">
-                <strong style={{ color: 'var(--accent-dim)' }}>Highlight ·{' '}</strong>{' '}
-                <span style={{ color: 'var(--text-primary)' }}>{project.highlight}</span>
-              </p>
-            </div>
-          </Reveal>
-        ) : null}
+        <div className={styles.copy}>
+          {project.sections.map(section => (
+            <section key={section.heading} className={styles.section}>
+              <h2>{section.heading}</h2>
+              {section.body.map(text => <p key={text}>{text}</p>)}
+            </section>
+          ))}
 
-        <Reveal delay={160}>
-          <div className="mt-8">
-            <p className="eyebrow">Where it lives</p>
-            <ul className="link-list mt-4">
-              {project.links.map((l) => (
-                <li key={l.url}>
-                  <a className="link-row" href={l.url} target="_blank" rel="noopener noreferrer">
-                    <span className="link-title">{l.label}</span>
-                    <span className="link-note">{l.note}</span>
-                    <span className="link-caret" aria-hidden="true">↗</span>
+          {project.results?.map(text => <p key={text} className={styles.finding}>{text}</p>)}
+          {project.limits?.length ? (
+            <section className={styles.section}>
+              <h2>Limitations</h2>
+              {project.limits.map(text => <p key={text}>{text}</p>)}
+            </section>
+          ) : null}
+
+          <section className={styles.section}>
+            <h2>Sources</h2>
+            <ul className={styles.sourceList}>
+              {project.links.map(link => (
+                <li key={link.url}>
+                  <a className="text-link" href={link.url}>
+                    {link.label}<span aria-hidden="true">↗</span>
                   </a>
+                  <p>{link.note}</p>
                 </li>
               ))}
             </ul>
-          </div>
-        </Reveal>
-
-        {project.images && project.images.length > 0 ? (
-          <Reveal delay={100}>
-            <div className="mt-10">
-              <p className="eyebrow">Media</p>
-              <div className="stack-lg mt-6">
-                {project.images.map((img) => (
-                  <MediaFigure
-                    key={img.src}
-                    src={img.src}
-                    alt={img.alt}
-                    title={img.title}
-                    caption={img.caption}
-                  />
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        ) : null}
-
-        {project.audio ? (
-          <Reveal delay={120}>
-            <div className="mt-10">
-              <p className="eyebrow">Audio</p>
-              <div className="audio-wrap mt-6">
-                <p className="mono-tag">{project.audio.title}</p>
-                <audio controls preload="none" src={project.audio.src} className="mt-4">
-                  Your browser does not support embedded audio.
-                </audio>
-                <p className="small mt-4">{project.audio.caption}</p>
-              </div>
-            </div>
-          </Reveal>
-        ) : null}
-
-        {project.citations && project.citations.length > 0 ? (
-          <Reveal delay={140}>
-            <div className="mt-10">
-              <p className="eyebrow">Cited sources</p>
-              <ol className="citation-list mt-6">
-                {project.citations.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
+            {project.citations?.length ? (
+              <ol className={styles.references}>
+                {project.citations.map(text => <li key={text}>{text}</li>)}
               </ol>
-            </div>
-          </Reveal>
-        ) : null}
+            ) : null}
+          </section>
+        </div>
+      </article>
 
-        {related.length > 0 ? (
-          <Reveal delay={100}>
-            <div className="mt-10">
-              <p className="eyebrow">Related</p>
-              <ul className="link-list mt-6">
-                {related.map((r) => (
-                  <li key={r.slug}>
-                    <Link className="link-row" href={`/projects/${r.slug}`}>
-                      <span className="link-title">{r.name}</span>
-                      <span className="link-note">{r.tagline}</span>
-                      <span className="link-caret" aria-hidden="true">→</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        ) : null}
-      </div>
-    </section>
+      <nav className={styles.pager} aria-label="Adjacent projects">
+        {previous && (
+          <Link href={`/projects/${previous.slug}`}>
+            <span className="eyebrow">← Previous</span>
+            <span>{previous.name}</span>
+          </Link>
+        )}
+        {next && (
+          <Link className={styles.next} href={`/projects/${next.slug}`}>
+            <span className="eyebrow">Next →</span>
+            <span>{next.name}</span>
+          </Link>
+        )}
+      </nav>
+    </div>
   )
 }
